@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "HireSmart API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Log in with the appropriate role before running protected requests; update IDs from responses."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "jobId",
+      "value": "1"
+    },
+    {
+      "key": "applicationId",
+      "value": "1"
+    },
+    {
+      "key": "recruiterId",
+      "value": "2"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login (candidate demo)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"candidate@hiresmart.demo\",\n  \"password\": \"Demo1234!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register candidate",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Candidate\",\n  \"email\": \"new@example.com\",\n  \"password\": \"ChangeMe123!\",\n  \"role\": \"CANDIDATE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "My profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "Search jobs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs?q=Java&size=12&page=0",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Upload resume PDF",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/candidate/resume",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "sample-resume.pdf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Skills match",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/candidate/jobs/{{jobId}}/match"
+      }
+    },
+    {
+      "name": "Learning advice",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/candidate/jobs/{{jobId}}/advice"
+      }
+    },
+    {
+      "name": "Apply",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/candidate/jobs/{{jobId}}/apply",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"coverLetter\": \"I am interested in this position.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "My applications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/candidate/applications"
+      }
+    },
+    {
+      "name": "Recruiter jobs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/recruiter/jobs"
+      }
+    },
+    {
+      "name": "Create job",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/recruiter/jobs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Java Developer\",\n  \"location\": \"Remote\",\n  \"type\": \"Full-time\",\n  \"salary\": \"\\u20b95\\u20138 LPA\",\n  \"level\": \"Entry level\",\n  \"skills\": \"Java, Spring Boot, MySQL\",\n  \"description\": \"Create and test REST APIs.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Applicants",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/recruiter/applications"
+      }
+    },
+    {
+      "name": "Shortlist",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/applications/{{applicationId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"SHORTLISTED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Admin users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/users"
+      }
+    },
+    {
+      "name": "Verify recruiter",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/recruiters/{{recruiterId}}/verify",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"verified\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications"
+      }
+    }
+  ]
+}

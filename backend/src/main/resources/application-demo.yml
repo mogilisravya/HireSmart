@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/hiresmart;MODE=MySQL;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+app:
+  seed: true
+  jwt-secret: demo-only-local-key-change-before-deployment-2026
